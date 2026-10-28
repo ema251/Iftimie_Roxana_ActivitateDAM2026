@@ -3,10 +3,10 @@ package com.example.seminar2;
 import android.os.Bundle;
 
 import android.content.Intent;
-import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.ArrayList;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +15,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+    public static ArrayList<Frigider> listaFrigidere=new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,10 +56,13 @@ public class MainActivity extends AppCompatActivity {
 
             Frigider frigider = new Frigider(marca, pret, capacitate, clasa,
                     culoare, noFrost, smart, rating);
+            listaFrigidere.add(frigider);
 
             TextView tv = findViewById(R.id.rezultat_TV);
             tv.setText(frigider.toString());
-            Toast.makeText(this, frigider.toString(), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Frigider adaugat. Total: " + listaFrigidere.size(), Toast.LENGTH_LONG).show();
         }
     }
+
+
 }
