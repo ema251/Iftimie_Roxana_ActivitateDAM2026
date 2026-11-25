@@ -3,6 +3,7 @@ package com.example.seminar1;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -31,6 +32,17 @@ public class ActivitateNoua extends AppCompatActivity {
         bundle.putInt("numar1",5);
         bundle.putInt("numar2", 7);
         it.putExtras(bundle);
-        startActivity(it);
+        startActivityForResult(it, 2);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 2 && resultCode == RESULT_OK && data != null) {
+            Bundle bundle = data.getExtras();
+            String mesaj = bundle.getString("mesajInapoi", "");
+            int suma = bundle.getInt("suma", 0);
+            Toast.makeText(this, mesaj + " " + suma, Toast.LENGTH_LONG).show();
+        }
     }
 }

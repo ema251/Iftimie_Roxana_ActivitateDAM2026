@@ -40,6 +40,11 @@ public class MainActivity extends AppCompatActivity {
         startActivityForResult(it, 1);
     }
 
+    public void deschideLista(View view) {
+        Intent it = new Intent(this, ActivitateLista.class);
+        startActivity(it);
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

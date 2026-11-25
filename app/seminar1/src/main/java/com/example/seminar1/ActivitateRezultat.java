@@ -2,6 +2,7 @@ package com.example.seminar1;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -11,6 +12,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class ActivitateRezultat extends AppCompatActivity {
+
+    private int suma;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,5 +37,17 @@ public class ActivitateRezultat extends AppCompatActivity {
         builder.append(" ");
         builder.append(nr2);
         Toast.makeText(this, builder.toString(),Toast.LENGTH_SHORT).show();
+
+        suma = nr1 + nr2;
+    }
+
+    public void trimiteInapoi(View view) {
+        Intent it = new Intent();
+        Bundle bundle = new Bundle();
+        bundle.putString("mesajInapoi", "Mesaj din activitatea rezultat. Suma este:");
+        bundle.putInt("suma", suma);
+        it.putExtras(bundle);
+        setResult(RESULT_OK, it);
+        finish();
     }
 }
