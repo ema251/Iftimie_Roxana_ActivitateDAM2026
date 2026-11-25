@@ -20,6 +20,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class ActivitateAdaugare extends AppCompatActivity {
 
+    private int pozitie = -1;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -30,6 +32,47 @@ public class ActivitateAdaugare extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Intent it = getIntent();
+        Frigider frigider = it.getParcelableExtra("frigider");
+        if (frigider != null) {
+            pozitie = it.getIntExtra("pozitie", -1);
+            completeazaCampuri(frigider);
+        }
+    }
+
+    private void completeazaCampuri(Frigider frigider) {
+        EditText marcaET = findViewById(R.id.marca_ET);
+        EditText pretET = findViewById(R.id.pret_ET);
+        EditText capacitateET = findViewById(R.id.capacitate_ET);
+        Spinner clasaSP = findViewById(R.id.clasa_SP);
+        RadioGroup culoareRG = findViewById(R.id.culoare_RG);
+        CheckBox noFrostCB = findViewById(R.id.noFrost_CB);
+        Switch smartSW = findViewById(R.id.smart_SW);
+        RatingBar ratingRTB = findViewById(R.id.rating_RTB);
+
+        marcaET.setText(frigider.getMarca());
+        pretET.setText(String.valueOf(frigider.getPret()));
+        capacitateET.setText(String.valueOf(frigider.getCapacitate()));
+
+        for (int i = 0; i < clasaSP.getCount(); i++) {
+            if (clasaSP.getItemAtPosition(i).toString().equals(frigider.getClasa())) {
+                clasaSP.setSelection(i);
+                break;
+            }
+        }
+
+        for (int i = 0; i < culoareRG.getChildCount(); i++) {
+            RadioButton rb = (RadioButton) culoareRG.getChildAt(i);
+            if (rb.getText().toString().equals(frigider.getCuloare())) {
+                rb.setChecked(true);
+                break;
+            }
+        }
+
+        noFrostCB.setChecked(frigider.isNoFrost());
+        smartSW.setChecked(frigider.isSmart());
+        ratingRTB.setRating(frigider.getRating());
     }
 
     public void salveaza(View view) {
@@ -62,16 +105,8 @@ public class ActivitateAdaugare extends AppCompatActivity {
                 culoare, noFrost, smart, rating);
 
         Intent it = new Intent();
-        Bundle bundle = new Bundle();
-        bundle.putString("marca", frigider.getMarca());
-        bundle.putInt("pret", frigider.getPret());
-        bundle.putInt("capacitate", frigider.getCapacitate());
-        bundle.putString("clasa", frigider.getClasa());
-        bundle.putString("culoare", frigider.getCuloare());
-        bundle.putBoolean("noFrost", frigider.isNoFrost());
-        bundle.putBoolean("smart", frigider.isSmart());
-        bundle.putFloat("rating", frigider.getRating());
-        it.putExtras(bundle);
+        it.putExtra("frigider", frigider);
+        it.putExtra("pozitie", pozitie);
         setResult(RESULT_OK, it);
         finish();
     }

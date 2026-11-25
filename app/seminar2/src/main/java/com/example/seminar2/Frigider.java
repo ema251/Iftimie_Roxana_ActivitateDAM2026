@@ -1,5 +1,9 @@
 package com.example.seminar2;
-public class Frigider {
+
+import android.os.Parcel;
+import android.os.Parcelable;
+
+public class Frigider implements Parcelable {
     private String marca;
     private int pret;
     private int capacitate;
@@ -20,6 +24,46 @@ public class Frigider {
         this.rating = rating;
     }
 
+    protected Frigider(Parcel in) {
+        marca = in.readString();
+        pret = in.readInt();
+        capacitate = in.readInt();
+        clasa = in.readString();
+        culoare = in.readString();
+        noFrost = in.readByte() != 0;
+        smart = in.readByte() != 0;
+        rating = in.readFloat();
+    }
+
+    public static final Creator<Frigider> CREATOR = new Creator<Frigider>() {
+        @Override
+        public Frigider createFromParcel(Parcel in) {
+            return new Frigider(in);
+        }
+
+        @Override
+        public Frigider[] newArray(int size) {
+            return new Frigider[size];
+        }
+    };
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(marca);
+        dest.writeInt(pret);
+        dest.writeInt(capacitate);
+        dest.writeString(clasa);
+        dest.writeString(culoare);
+        dest.writeByte((byte) (noFrost ? 1 : 0));
+        dest.writeByte((byte) (smart ? 1 : 0));
+        dest.writeFloat(rating);
+    }
+
     public String getMarca() { return marca; }
     public int getPret() { return pret; }
     public int getCapacitate() { return capacitate; }
@@ -28,6 +72,15 @@ public class Frigider {
     public boolean isNoFrost() { return noFrost; }
     public boolean isSmart() { return smart; }
     public float getRating() { return rating; }
+
+    public void setMarca(String marca) { this.marca = marca; }
+    public void setPret(int pret) { this.pret = pret; }
+    public void setCapacitate(int capacitate) { this.capacitate = capacitate; }
+    public void setClasa(String clasa) { this.clasa = clasa; }
+    public void setCuloare(String culoare) { this.culoare = culoare; }
+    public void setNoFrost(boolean noFrost) { this.noFrost = noFrost; }
+    public void setSmart(boolean smart) { this.smart = smart; }
+    public void setRating(float rating) { this.rating = rating; }
 
     @Override
     public String toString() {

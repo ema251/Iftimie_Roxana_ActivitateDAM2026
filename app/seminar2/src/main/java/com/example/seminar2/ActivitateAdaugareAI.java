@@ -61,16 +61,7 @@ public class ActivitateAdaugareAI extends AppCompatActivity {
                 culoare, noFrost, smart, rating);
 
         Intent it = new Intent();
-        Bundle bundle = new Bundle();
-        bundle.putString("marca", frigider.getMarca());
-        bundle.putInt("pret", frigider.getPret());
-        bundle.putInt("capacitate", frigider.getCapacitate());
-        bundle.putString("clasa", frigider.getClasa());
-        bundle.putString("culoare", frigider.getCuloare());
-        bundle.putBoolean("noFrost", frigider.isNoFrost());
-        bundle.putBoolean("smart", frigider.isSmart());
-        bundle.putFloat("rating", frigider.getRating());
-        it.putExtras(bundle);
+        it.putExtra("frigider", frigider);
         setResult(RESULT_OK, it);
         finish();
     }

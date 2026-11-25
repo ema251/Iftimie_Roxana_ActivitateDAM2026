@@ -49,18 +49,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 1 && resultCode == RESULT_OK) {
-            Bundle bundle = data.getExtras();
-            String marca = bundle.getString("marca", "");
-            int pret = bundle.getInt("pret", 0);
-            int capacitate = bundle.getInt("capacitate", 0);
-            String clasa = bundle.getString("clasa", "");
-            String culoare = bundle.getString("culoare", "");
-            boolean noFrost = bundle.getBoolean("noFrost", false);
-            boolean smart = bundle.getBoolean("smart", false);
-            float rating = bundle.getFloat("rating", 0);
-
-            Frigider frigider = new Frigider(marca, pret, capacitate, clasa,
-                    culoare, noFrost, smart, rating);
+            Frigider frigider = data.getParcelableExtra("frigider");
+            if (frigider == null) return;
             listaFrigidere.add(frigider);
 
             TextView tv = findViewById(R.id.rezultat_TV);

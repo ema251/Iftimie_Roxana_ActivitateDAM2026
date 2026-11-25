@@ -1,7 +1,7 @@
 package com.example.seminar2;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
 
@@ -12,6 +12,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class ActivitateLista extends AppCompatActivity {
+
+    private FrigiderAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,23 +28,44 @@ public class ActivitateLista extends AppCompatActivity {
 
         ListView lv = findViewById(R.id.frigidere_LV);
 
-        // ArrayAdapter foloseste automat toString() din clasa Frigider
-        ArrayAdapter<Frigider> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1, MainActivity.listaFrigidere);
+        adapter = new FrigiderAdapter(this, R.layout.frigider_layout, MainActivity.listaFrigidere);
         lv.setAdapter(adapter);
 
-        // click simplu -> afisam obiectul intr-un Toast
         lv.setOnItemClickListener((parent, view, position, id) -> {
-            Frigider frigider = MainActivity.listaFrigidere.get(position);
-            Toast.makeText(this, frigider.toString(), Toast.LENGTH_LONG).show();
+            Intent it = new Intent(this, ActivitateAdaugare.class);
+            it.putExtra("frigider", MainActivity.listaFrigidere.get(position));
+            it.putExtra("pozitie", position);
+            startActivityForResult(it, 2);
         });
 
-        // click lung -> stergem obiectul din lista si din ListView
         lv.setOnItemLongClickListener((parent, view, position, id) -> {
             Frigider sters = MainActivity.listaFrigidere.remove(position);
             adapter.notifyDataSetChanged();
             Toast.makeText(this, "Sters: " + sters.getMarca(), Toast.LENGTH_SHORT).show();
             return true;
         });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 2 && resultCode == RESULT_OK && data != null) {
+            Frigider modificat = data.getParcelableExtra("frigider");
+            int pozitie = data.getIntExtra("pozitie", -1);
+            if (modificat == null || pozitie < 0) return;
+
+            Frigider selectat = MainActivity.listaFrigidere.get(pozitie);
+            selectat.setMarca(modificat.getMarca());
+            selectat.setPret(modificat.getPret());
+            selectat.setCapacitate(modificat.getCapacitate());
+            selectat.setClasa(modificat.getClasa());
+            selectat.setCuloare(modificat.getCuloare());
+            selectat.setNoFrost(modificat.isNoFrost());
+            selectat.setSmart(modificat.isSmart());
+            selectat.setRating(modificat.getRating());
+
+            adapter.notifyDataSetChanged();
+            Toast.makeText(this, "Frigider modificat", Toast.LENGTH_SHORT).show();
+        }
     }
 }
