@@ -26,3 +26,4 @@ rootProject.name = "Iftimie_Roxana_ActivitateDAM2026"
 include(":app")
 include(":app:seminar1")
 include(":app:seminar2")
+include(":app:seminar8")
