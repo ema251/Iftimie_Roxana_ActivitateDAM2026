@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">seminar9</string>
+
+    <string-array name="zile">
+        <item>1 zi</item>
+        <item>5 zile</item>
+    </string-array>
+</resources>

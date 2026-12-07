@@ -3,7 +3,14 @@ package com.example.seminar2;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "frigidere")
 public class Frigider implements Parcelable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String marca;
     private int pret;
     private int capacitate;
@@ -24,7 +31,9 @@ public class Frigider implements Parcelable {
         this.rating = rating;
     }
 
+    @Ignore
     protected Frigider(Parcel in) {
+        id = in.readInt();
         marca = in.readString();
         pret = in.readInt();
         capacitate = in.readInt();
@@ -54,6 +63,7 @@ public class Frigider implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(id);
         dest.writeString(marca);
         dest.writeInt(pret);
         dest.writeInt(capacitate);
@@ -64,6 +74,7 @@ public class Frigider implements Parcelable {
         dest.writeFloat(rating);
     }
 
+    public int getId() { return id; }
     public String getMarca() { return marca; }
     public int getPret() { return pret; }
     public int getCapacitate() { return capacitate; }
@@ -73,6 +84,7 @@ public class Frigider implements Parcelable {
     public boolean isSmart() { return smart; }
     public float getRating() { return rating; }
 
+    public void setId(int id) { this.id = id; }
     public void setMarca(String marca) { this.marca = marca; }
     public void setPret(int pret) { this.pret = pret; }
     public void setCapacitate(int capacitate) { this.capacitate = capacitate; }

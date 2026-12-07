@@ -8,6 +8,24 @@
     android:padding="16dp"
     tools:context=".ActivitateLista">
 
+    <EditText
+        android:id="@+id/cautare_ET"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Marca" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="cautaDupaMarca"
+        android:text="Cauta dupa marca" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="stergeToate"
+        android:text="Sterge toate" />
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

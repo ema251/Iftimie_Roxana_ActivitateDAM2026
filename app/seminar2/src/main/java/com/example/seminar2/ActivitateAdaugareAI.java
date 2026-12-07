@@ -60,6 +60,8 @@ public class ActivitateAdaugareAI extends AppCompatActivity {
         Frigider frigider = new Frigider(marca, pret, capacitate, clasa,
                 culoare, noFrost, smart, rating);
 
+        FrigiderDB.getInstanta(this).getFrigiderDao().insert(frigider);
+
         Intent it = new Intent();
         it.putExtra("frigider", frigider);
         setResult(RESULT_OK, it);

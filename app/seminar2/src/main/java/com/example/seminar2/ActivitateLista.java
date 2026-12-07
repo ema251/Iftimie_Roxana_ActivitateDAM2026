@@ -2,6 +2,8 @@ package com.example.seminar2;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
 
@@ -14,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class ActivitateLista extends AppCompatActivity {
 
     private FrigiderAdapter adapter;
+    private FrigiderDao dao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +28,10 @@ public class ActivitateLista extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        dao = FrigiderDB.getInstanta(this).getFrigiderDao();
+        MainActivity.listaFrigidere.clear();
+        MainActivity.listaFrigidere.addAll(dao.getAll());
 
         ListView lv = findViewById(R.id.frigidere_LV);
 
@@ -40,10 +47,30 @@ public class ActivitateLista extends AppCompatActivity {
 
         lv.setOnItemLongClickListener((parent, view, position, id) -> {
             Frigider sters = MainActivity.listaFrigidere.remove(position);
+            dao.delete(sters);
             adapter.notifyDataSetChanged();
             Toast.makeText(this, "Sters: " + sters.getMarca(), Toast.LENGTH_SHORT).show();
             return true;
         });
+    }
+
+    public void cautaDupaMarca(View view) {
+        EditText cautareET = findViewById(R.id.cautare_ET);
+        String marca = cautareET.getText().toString();
+
+        Frigider frigider = dao.getByMarca(marca);
+        if (frigider != null) {
+            Toast.makeText(this, frigider.toString(), Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(this, "Nu exista frigider cu marca " + marca, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public void stergeToate(View view) {
+        dao.deleteAll();
+        MainActivity.listaFrigidere.clear();
+        adapter.notifyDataSetChanged();
+        Toast.makeText(this, "Toate frigiderele au fost sterse", Toast.LENGTH_SHORT).show();
     }
 
     @Override
@@ -63,6 +90,8 @@ public class ActivitateLista extends AppCompatActivity {
             selectat.setNoFrost(modificat.isNoFrost());
             selectat.setSmart(modificat.isSmart());
             selectat.setRating(modificat.getRating());
+
+            dao.update(selectat);
 
             adapter.notifyDataSetChanged();
             Toast.makeText(this, "Frigider modificat", Toast.LENGTH_SHORT).show();
