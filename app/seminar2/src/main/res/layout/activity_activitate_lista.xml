@@ -26,10 +26,11 @@
         android:onClick="stergeToate"
         android:text="Sterge toate" />
 
+    <!-- android:text="Lista frigidere (apasa lung pentru stergere)" -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Lista frigidere (apasa lung pentru stergere)" />
+        android:text="Lista frigidere (apasa lung pentru a adauga la favorite)" />
 
     <ListView
         android:id="@+id/frigidere_LV"

@@ -8,4 +8,11 @@
         <item>D</item>
         <item>E</item>
     </string-array>
+
+    <string-array name="culori">
+        <item>Negru</item>
+        <item>Rosu</item>
+        <item>Albastru</item>
+        <item>Verde</item>
+    </string-array>
 </resources>

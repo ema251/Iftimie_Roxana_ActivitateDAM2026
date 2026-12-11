@@ -54,6 +54,15 @@ public class FrigiderAdapter extends BaseAdapter {
         detaliiTV.setText(detalii);
         ratingRB.setRating(f.getRating());
 
+        int marime = Setari.getMarime(context);
+        int culoare = Setari.getCuloare(context);
+        marcaTV.setTextSize(marime);
+        marcaTV.setTextColor(culoare);
+        pretTV.setTextSize(marime);
+        pretTV.setTextColor(culoare);
+        detaliiTV.setTextSize(marime);
+        detaliiTV.setTextColor(culoare);
+
         return v;
     }
 }

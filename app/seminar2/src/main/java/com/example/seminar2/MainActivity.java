@@ -45,6 +45,22 @@ public class MainActivity extends AppCompatActivity {
         startActivity(it);
     }
 
+    public void deschideFavorite(View view) {
+        Intent it = new Intent(this, ActivitateFavorite.class);
+        startActivity(it);
+    }
+
+    public void deschideSetari(View view) {
+        Intent it = new Intent(this, ActivitateSetari.class);
+        startActivity(it);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Setari.aplica(this);
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

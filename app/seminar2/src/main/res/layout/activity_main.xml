@@ -27,6 +27,18 @@
         android:onClick="deschideLista"
         android:text="Vezi lista" />
 
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="deschideFavorite"
+        android:text="Vezi favorite" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="deschideSetari"
+        android:text="Setari" />
+
     <TextView
         android:id="@+id/rezultat_TV"
         android:layout_width="match_parent"

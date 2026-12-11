@@ -18,6 +18,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.BufferedWriter;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+
 public class ActivitateAdaugare extends AppCompatActivity {
 
     private int pozitie = -1;
@@ -39,6 +44,12 @@ public class ActivitateAdaugare extends AppCompatActivity {
             pozitie = it.getIntExtra("pozitie", -1);
             completeazaCampuri(frigider);
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Setari.aplica(this);
     }
 
     private void completeazaCampuri(Frigider frigider) {
@@ -75,6 +86,21 @@ public class ActivitateAdaugare extends AppCompatActivity {
         ratingRTB.setRating(frigider.getRating());
     }
 
+    private void scrieInFisier(Frigider frigider){
+        try {
+            FileOutputStream fos = openFileOutput("frigidere.txt", MODE_APPEND);
+            OutputStreamWriter osw = new OutputStreamWriter(fos);
+            BufferedWriter bw = new BufferedWriter(osw);
+            bw.write(frigider.toString());
+            bw.newLine();
+            bw.close();
+        }
+
+        catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
     public void salveaza(View view) {
         EditText marcaET = findViewById(R.id.marca_ET);
         EditText pretET = findViewById(R.id.pret_ET);
@@ -106,6 +132,7 @@ public class ActivitateAdaugare extends AppCompatActivity {
 
         if (pozitie == -1) {
             FrigiderDB.getInstanta(this).getFrigiderDao().insert(frigider);
+            scrieInFisier(frigider);
         }
 
         Intent it = new Intent();

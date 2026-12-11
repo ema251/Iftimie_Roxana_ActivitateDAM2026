@@ -13,6 +13,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import android.content.SharedPreferences;
+
 public class ActivitateLista extends AppCompatActivity {
 
     private FrigiderAdapter adapter;
@@ -46,12 +48,29 @@ public class ActivitateLista extends AppCompatActivity {
         });
 
         lv.setOnItemLongClickListener((parent, view, position, id) -> {
-            Frigider sters = MainActivity.listaFrigidere.remove(position);
-            dao.delete(sters);
-            adapter.notifyDataSetChanged();
-            Toast.makeText(this, "Sters: " + sters.getMarca(), Toast.LENGTH_SHORT).show();
+//            Frigider sters = MainActivity.listaFrigidere.remove(position);
+//            dao.delete(sters);
+//            adapter.notifyDataSetChanged();
+//            Toast.makeText(this, "Sters: " + sters.getMarca(), Toast.LENGTH_SHORT).show();
+//            return true;
+
+            Frigider frigider = MainActivity.listaFrigidere.get(position);
+
+            SharedPreferences sp = getSharedPreferences("favorite", MODE_PRIVATE);
+            SharedPreferences.Editor editor = sp.edit();
+            editor.putString(String.valueOf(frigider.getId()), frigider.toString());
+            editor.apply();
+
+            Toast.makeText(this, "Adaugat la favorite: " + frigider.getMarca(), Toast.LENGTH_SHORT).show();
             return true;
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Setari.aplica(this);
+        adapter.notifyDataSetChanged();
     }
 
     public void cautaDupaMarca(View view) {
